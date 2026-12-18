@@ -1,0 +1,7 @@
+data/
+*.pdf
+.env
+config.local.*
+__pycache__/
+.Rhistory
+.Rproj.user/
