@@ -1,0 +1,67 @@
+﻿Stage,Item,Type,Status,Notes / options to weigh
+A. Protocol & scope,"Write the Phase 1 protocol as a standalone, registrable document (scope, RQ1, methods, analysis plan)",Task,To do,"Becomes the pre-registration + methods section; everything below feeds into it."
+A. Protocol & scope,Confirm subdomains and the anchor modality,Decision,To do,QSM (primary) + diffusion + structural. Options: QSM-only deep dive vs 3-subdomain comparison. Three lets you test the QSM-as-anchor assumption but multiplies search/screening effort.
+A. Protocol & scope,Set the audit's own reproducibility standard,Task,To do,"Re-runnable searches, dated stable exports, version-controlled scoring data — the method should meet the standard it assesses."
+A. Protocol & scope,Fix the unit of analysis,Key decision,To do,"Score the analysis as a whole (tools + versions + parameters + author code); score author-contributed software separately. Options: analysis-as-unit / software-only / both. Must be fixed BEFORE scoring — it defines what a FAIRness score means."
+A. Protocol & scope,Adapt the 17 FAIR4RS criteria to the chosen unit,Task,To do,"Define each criterion as it applies to an analysis, not just a software package."
+A. Protocol & scope,Write the scoring codebook,Task,To do,Per-criterion decision rules + worked examples so the agent and raters apply them the same way.
+A. Protocol & scope,Choose the scoring scale,Decision,To do,Binary (met / not met) vs graded (0/1/2 partial). Graded captures nuance but lowers inter-rater agreement.
+A. Protocol & scope,Decide score aggregation and weighting,Decision,To do,"How criteria roll up to a per-principle (F/A/I/R) and overall score; equal vs weighted; how N/A criteria are handled."
+A. Protocol & scope,Decide the subset-selection approach and sample size,Key decision,To do,"Still open in the review. Options: random; stratified by year × subdomain; precision/power-based n; census within a tighter window. Drives feasibility AND whether the trend and predictor analyses are powered."
+A. Protocol & scope,Justify the sample size against the planned models,Task,To do,Check events-per-predictor for the regression and points-per-year for the time-series before fixing n.
+A. Registration & governance,Choose the pre-registration form and venue,Key decision,To do,OSF registration vs registered report vs protocol paper. Predictors + models must be locked before scoring. A registered report also locks a publication venue early.
+A. Registration & governance,Pre-register the analysis plan before any scoring,Task,To do,"Predictors, models, outcomes fixed in advance — COI mitigation so platform use can't become a headline finding after the fact."
+A. Registration & governance,Write the conflict-of-interest statement,Task,To do,"Neurodesk group; commit to associational reporting for platform-use findings and open release for independent re-analysis."
+A. Registration & governance,Set up the UQ RDM record + open-release plan,Task,To do,"Record for outputs; licence and plan for releasing the audit dataset (scores, metadata, disagreements) on publication."
+A. Registration & governance,Confirm the ethics position,Task,To do,Literature-only audit needs no HREC — record the determination in the protocol.
+B. Search & screening,Draft search strategies per subdomain with a librarian,Task,To do,"One strategy each for QSM, diffusion, structural, co-developed with an information specialist."
+B. Search & screening,Decide databases and coverage,Decision,To do,PubMed + Embase confirmed. Add IEEE / Scopus / preprint servers for method papers? More coverage = more dedup + screening.
+B. Search & screening,Define inclusion / exclusion criteria precisely,Task,To do,"Include: presents neuroimaging analysis results AND references research software. Specify exclusions (reviews, protocols, non-research)."
+B. Search & screening,Fix the date window and event windows,Decision,To do,"2012 → present. Confirm the recent cut-off and the pre/post windows around key events; affects trend power."
+B. Search & screening,Pilot the search against a seed set,Task,To do,Check sensitivity — does it retrieve a known set of relevant papers?
+B. Search & screening,"Run final searches with dated, stable exports",Task,To do,Store the exact query + date so the search is re-runnable.
+B. Search & screening,Deduplicate across databases and record counts,Task,To do,For the PRISMA-style flow diagram.
+B. Search & screening,Set up the screening workflow,Task,To do,"e.g. Rayyan / Covidence; define the conflict-resolution process."
+B. Search & screening,Decide single vs dual screening,Decision,To do,"The scoping review's single-rater charting was a flagged limitation — dual screening avoids repeating it, at a time cost."
+B. Search & screening,Title/abstract then full-text screening,Task,To do,"Log exclusions with reasons; produce the PRISMA flow."
+B. Search & screening,Draw the scored subset,Task,To do,Apply the Stage A sampling decision to the screened pool.
+B. Search & screening,Design the metadata extraction schema,Task,To do,Define every field and its coding before extraction starts.
+B. Search & screening,Decide metadata coding rules,Decision,To do,"Corresponding-author country vs all authors; funder-name normalisation; how platform use is detected. Predictor quality depends on this."
+B. Search & screening,Extract metadata per paper,Task,To do,"Journal, authors, institution, country, funder, year, subdomain, citation count, platform use (e.g. Neurodesk)."
+C. Scoring agent,Specify agent inputs and outputs,Task,To do,"Inputs: full text, supplements, linked repos/data. Outputs: per-criterion score + supporting evidence/quote + confidence."
+C. Scoring agent,Choose the agent architecture and model,Key decision,To do,"Single-pass LLM vs tool-using agent that resolves DOIs/repos; which model(s); open vs API. Tool use is needed for the retrievability test. The agent's own reproducibility matters for an audit."
+C. Scoring agent,Implement criterion-by-criterion scoring with evidence,Task,To do,"Each score must cite the text / artefact it's based on, for auditability."
+C. Scoring agent,Implement the retrievability test,Task,To do,Actually resolve and attempt to retrieve/run code & data — not just detect declared availability (cf. BRIDGE). Flag unresolved items for manual verification.
+C. Scoring agent,Build reproducible run logging,Task,To do,"Log prompt, model version and evidence for every score so the whole run can be reproduced."
+C. Scoring agent,Pilot the agent + protocol on a small set,Task,To do,~15–20 papers across subdomains.
+C. Scoring agent,Refine the unit and codebook from the pilot,Task,To do,Fix ambiguities surfaced by the pilot before scaling up.
+C. Scoring agent,"Freeze the agent, prompts and codebook",Decision,To do,Version-tag and lock before main scoring — a protocol settled after scoring starts can't be applied consistently.
+D. Rating & validation,Recruit three neuroimaging raters,Task,To do,Confirm independence and coverage across subdomains.
+D. Rating & validation,Write rater instructions and run a calibration session,Task,To do,Shared worked examples to align interpretation before real scoring.
+D. Rating & validation,Decide the validation subset size and sampling,Decision,To do,Big enough to estimate per-criterion agreement with useful precision given class imbalance.
+D. Rating & validation,Raters score the validation subset independently,Task,To do,Blind to the agent's scores.
+D. Rating & validation,Choose the inter-rater reliability statistic,Decision,To do,Kappa is distorted by prevalence / imbalance (cf. Khraisha 2024). Consider Gwet's AC1 or Krippendorff's alpha.
+D. Rating & validation,Compute IRR between the three raters per criterion,Task,To do,"Report per criterion, not in aggregate."
+D. Rating & validation,Define the human consensus rule,Decision,To do,Majority vote vs adjudication for deriving the 'gold' human scores.
+D. Rating & validation,Compare agent vs human consensus per criterion,Task,To do,Agreement + error type for each of the 17 criteria.
+D. Rating & validation,Analyse disagreement to find under-specified criteria,Task,To do,Criteria the agent applies inconsistently are the loosely-specified ones.
+D. Rating & validation,Hand the under-specified-criteria list to Phase 2,Milestone,To do,Direct input to the schema design — the Phase 1 → Phase 2 link.
+E. Main audit,Freeze corpus + codebook and run the agent across the full subset,Task,To do,Locked versions only.
+E. Main audit,Manually verify flagged / low-confidence papers,Task,To do,Especially where code/data couldn't be resolved automatically.
+E. Main audit,QC the scored dataset,Task,To do,"Missingness, out-of-range values, spot-checks against source papers."
+E. Main audit,Produce F/A/I/R and overall FAIRness scores per paper,Task,To do,The core scored dataset.
+E. Main audit,Assemble the analysis-ready dataset,Milestone,To do,"Scores + metadata, cleaned and documented."
+F. Analysis,Descriptive baseline of FAIRness,Task,To do,"Distribution overall, by principle, by subdomain."
+F. Analysis,Specify the predictor model,Key decision,To do,"Which predictors; link function (logistic / ordinal / beta); fixed vs mixed effects for journal/country clustering; collinearity handling. This IS the pre-registered plan."
+F. Analysis,Fit the predictor models,Task,To do,"Journal, country, funder, year, subdomain, platform use; report effects with uncertainty. Platform use reported associationally. Needs regression skill-up."
+F. Analysis,Design the trend model,Decision,To do,"Interrupted time-series vs segmented regression; define event dates (BIDS publication, Neurodesk growth, funder mandates) and windows. Watch autocorrelation + overlapping events."
+F. Analysis,Fit longitudinal trend models,Task,To do,Overall trend since 2012 + association with specific events. Needs interrupted time-series skill-up.
+F. Analysis,Pre/post 2024 ISMRM QSM consensus test,Task,To do,Runs now on the existing QSM corpus — the earliest analysis available.
+F. Analysis,Cross-subdomain comparison,Task,To do,"QSM vs diffusion vs structural; also tests the QSM-as-anchor assumption for Phase 2."
+F. Analysis,Sensitivity analyses,Task,To do,"Robustness to sampling, scoring scale, and agent- vs human-scored subsets."
+G. Outputs & handover,Write the FAIR4RS baseline manuscript (RQ1),Task,To do,
+G. Outputs & handover,Prepare the open audit dataset + data dictionary,Task,To do,"Scores, metadata, agent–human disagreements; released on publication."
+G. Outputs & handover,Release the agent code and codebook,Task,To do,Reproducibility of the audit itself.
+G. Outputs & handover,Submit the RQ1 manuscript,Milestone,To do,
+G. Outputs & handover,Write the failure-mode summary for Phase 2,Task,To do,"Prioritises what the schema must tighten — Phase 1 diagnoses, Phase 2 responds."
+G. Outputs & handover,(Extension) Direct reproduction attempt on a subsample,Task,To do,Conditional on schedule — core deliverables stand without it.
